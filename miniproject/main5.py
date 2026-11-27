@@ -1,20 +1,32 @@
-def gyldig_bil (lengde, bredde):
-    gyldig = True
-
-
-    if lengde < 6:
-        gyldig = True
+def kan_klatre (hoyde, vekt):
+    if hoyde >= 120 and vekt <= 100:
+        return True
     else:
-        gyldig = False
-        return gyldig
+        return False
+
+
+def alle_kan_klatre (gruppe):
+    for person in gruppe:
+        if not kan_klatre(person[0], person[1]):
+            return False
+    return True
+
+
+def ny_kan_klatre (hoyde, vekt):
+    gruppa = []
+    for i in range(len(hoyde)):
+        gruppa.append(hoyde[i], vekt[i])
+
+    return alle_kan_klatre(gruppa)
+
+def sjekk_vekt (hoyde, vekt, maks_total_vekt):
+    sum_vekt = 0
+    for i in range(len(hoyde)):
+        if kan_klatre(hoyde[i], vekt[i]):
+            sum_vekt += vekt[i]
+
+    if sum_vekt <= maks_total_vekt:
+        return True
+    else:
+        return False
     
-    if bredde < 3:
-        gyldig = True
-    else:
-        gyldig = False
-        return gyldig
-        
-    return(gyldig)
-
-print(gyldig_bil(5.5, 2.9))   # should print True
-print(gyldig_bil(6.0, 2.0))   # should print False
