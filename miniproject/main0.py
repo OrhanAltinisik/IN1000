@@ -74,20 +74,3 @@ class Terninger:
 
 
 
-
-bonuser = Bonuser()
-bonuser.legg_til("Flaks", 2)
-bonuser.legg_til("Gode Forberedelser", 5)
-bonuser.legg_til("Koffeinmangel", -3)
-
-terninger = Terninger(bonuser)
-terninger.legg_til("2d20")
-terninger.legg_til("1d4")
-
-print(len(terninger))    # 3
-
-for t in terninger:
-    t.kast()
-
-print(terninger.resultat(False))
-print(terninger.resultat(True))
